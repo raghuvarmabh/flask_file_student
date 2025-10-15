@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Edit Student #{{ s.id }}</h5>
+    <form method="post" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input name="name" class="form-control" value="{{ s.name }}" required />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Grade</label>
+        <input name="grade" class="form-control" type="number" min="1" max="12" value="{{ s.grade }}" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Sport (optional)</label>
+        <input name="sport" class="form-control" value="{{ s.sport }}" />
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Update</button>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
